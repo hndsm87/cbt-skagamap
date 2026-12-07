@@ -23,7 +23,6 @@ class SkagamapApiClient
             ->acceptJson()
             ->withOptions([
                 'force_ip_resolve' => 'v4',
-                'curl' => defined('CURL_IPRESOLVE_V4') ? [CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4] : [],
             ])
             ->withHeaders([
                 'X-CBT-API-KEY' => $apiKey,
