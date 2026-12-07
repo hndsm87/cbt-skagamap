@@ -21,6 +21,10 @@ class SkagamapApiClient
         return Http::baseUrl($baseUrl)
             ->timeout((int) config('cbt.http_timeout', 15))
             ->acceptJson()
+            ->withOptions([
+                'force_ip_resolve' => 'v4',
+                'curl' => defined('CURL_IPRESOLVE_V4') ? [CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4] : [],
+            ])
             ->withHeaders([
                 'X-CBT-API-KEY' => $apiKey,
             ]);
